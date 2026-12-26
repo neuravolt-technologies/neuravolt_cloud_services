@@ -1,11 +1,11 @@
-<section class="breadcrumb-banner pt-120 pb-130">
+<section class="breadcrumb-banner breadcrumb-banner--contact pt-120 pb-130">
   <div class="container-fluid container-wrapper">
     <div class="banner-wrapper">
       <div class="breadcrumb-content">
         
         <div class="breadcrumb-bottom">
           <div>
-            <h2 class="breadcrumb-title title-anim">{{getTranslatedArrayValue(@$contact_content->section_value, 'heading') }}</h2>
+            <h1 class="breadcrumb-title title-anim">{{getTranslatedArrayValue(@$contact_content->section_value, 'heading') }}</h1>
 
             <div class="breadcrumb-actions mt-4">
               <nav aria-label="breadcrumb">

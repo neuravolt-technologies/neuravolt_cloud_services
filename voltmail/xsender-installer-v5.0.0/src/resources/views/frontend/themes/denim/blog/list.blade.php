@@ -9,7 +9,7 @@
                 <div class="col-xl-4 col-md-6 fade-item">
                 <div class="blog-card">
                     <div class="blog-img">
-                        <img src="{{ showImage(config("setting.file_path.blog_images.path").'/'.@$blog->image, config("setting.file_path.blog_images.size")) }}" alt="blog" />
+                        <img src="{{ showImage(config("setting.file_path.blog_images.path").'/'.@$blog->image, config("setting.file_path.blog_images.size")) }}" alt="{{ @$blog->title }}" />
                     </div>
 
                     <a href="{{ route('blog', ['uid' => $blog->uid]) }}" class="blog-title">

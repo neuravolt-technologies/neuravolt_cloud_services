@@ -5,5 +5,4 @@
     <div class="pt-120">
         @include($themeManager->view('sections.plan'))
     </div>
-    @include($themeManager->view('sections.blog'))
 @endsection

@@ -17,11 +17,11 @@
     </div>
 
     <div class="row g-4">
-      @foreach($blogs->take(3) as $blog)
+      @foreach($blogs->take(6) as $blog)
         <div class="col-xl-4 col-md-6 fade-item">
           <div class="blog-card">
             <div class="blog-img">
-              <img src="{{showImage(config("setting.file_path.blog_images.path").'/'.@$blog->image,config("setting.file_path.blog_images.size"))}}" alt="blog" loading="lazy"/>
+              <img src="{{showImage(config("setting.file_path.blog_images.path").'/'.@$blog->image,config("setting.file_path.blog_images.size"))}}" alt="{{ @$blog->title }}" loading="lazy"/>
             </div>
 
             <a href="{{ route('blog', ['uid' => $blog->uid]) }}" class="blog-title">

@@ -1,57 +1,70 @@
-<section class="contact pt-120">
+<section class="contact pt-120 pb-120">
   <div class="container-fluid container-wrapper">
     <div class="contact-wrapper">
-      <div class="row gy-5 gx-lg-5 align-items-end">
-        <div class="col-xl-6 col-lg-6">
-          <div class="section-title">
+      <div class="row gy-5 gx-lg-5 align-items-center">
+        <div class="col-xl-5 col-lg-6">
+          <div class="section-title mb-4">
             <h3 class="title-anim">{{getTranslatedArrayValue(@$contact_content->section_value, 'heading') }}</h3>
+            <p class="contact-lead mt-3">
+              {{ translate("Tell us about your outreach goals. We'll get back within one business day with a clear plan to move forward.") }}
+            </p>
           </div>
 
           <ul class="contact-list">
-            <li class="fade-item">
-              <span>
-                {{ translate("ADDRESS") }}
-              </span>
-              {{ site_settings('address') }}
+            <li>
+              <div class="contact-icon-badge"><i class="bi bi-envelope"></i></div>
+              <div>
+                <span>{{ translate("EMAIL") }}</span>
+                <a href="mailto:{{ site_settings('email') }}">{{ site_settings('email') }}</a>
+              </div>
             </li>
 
-            <li class="fade-item">
-              <span>
-                {{ translate("PHONE") }}
-              </span>
-              {{ site_settings('phone') }}
+            <li>
+              <div class="contact-icon-badge"><i class="bi bi-telephone"></i></div>
+              <div>
+                <span>{{ translate("PHONE") }}</span>
+                <a href="tel:{{ site_settings('phone') }}">{{ site_settings('phone') }}</a>
+              </div>
             </li>
 
-            <li class="fade-item">
-              <span>
-                {{ translate("EMAIL") }}
-              </span>
-              {{ site_settings('email') }} 
+            <li>
+              <div class="contact-icon-badge"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <span>{{ translate("ADDRESS") }}</span>
+                <p>{{ site_settings('address') }}</p>
+              </div>
             </li>
           </ul>
         </div>
 
-        <div class="col-xl-5 offset-xl-1 col-lg-6">
-          <form action="{{ route("contact.get_in_touch") }}" class="contact-form" method="POST">
+        <div class="col-xl-6 offset-xl-1 col-lg-6">
+          <form action="{{ route("contact.get_in_touch") }}" class="contact-form nv-contact-card" method="POST">
             @csrf
-            <div class="form-element fade-item">
-              <input type="text" name="subject" value="{{ site_settings("site_name"). " get in touch contact" }}" hidden>
+            <div class="nv-contact-grid">
+              <div class="form-element nv-input-wrap">
+                <i class="bi bi-person nv-input-icon" aria-hidden="true"></i>
+                <input type="text" name="email_from_name" placeholder="{{ translate("Full name *") }}" class="form-control" required />
+              </div>
+
+              <div class="form-element nv-input-wrap">
+                <i class="bi bi-envelope nv-input-icon" aria-hidden="true"></i>
+                <input type="email" name="email_to_address" class="form-control" placeholder="{{ translate("Email *") }}" required />
+              </div>
             </div>
 
-            <div class="form-element fade-item">
-              <input type="text" name="email_from_name" placeholder="{{ translate("Enter your name") }}" class="form-control" />
+            <div class="form-element nv-input-wrap">
+              <i class="bi bi-tag nv-input-icon" aria-hidden="true"></i>
+              <input type="text" name="subject" placeholder="{{ translate("Subject (e.g. Bulk Email, WhatsApp API, Pricing)") }}" value="{{ site_settings("site_name"). " get in touch contact" }}" class="form-control" />
             </div>
 
-            <div class="form-element fade-item">
-              <input type="email" name="email_to_address" class="form-control" placeholder="{{ translate("Enter your email address") }}" />
+            <div class="form-element nv-input-wrap nv-textarea-wrap">
+              <i class="bi bi-file-earmark-text nv-input-icon" aria-hidden="true"></i>
+              <textarea name="message" class="form-control" rows="4" placeholder="{{ translate("Tell us about your project *") }}" required></textarea>
             </div>
 
-            <div class="form-element fade-item">
-              <textarea name="message" class="form-control" rows="4" placeholder="{{ translate("Go ahead, We are listening...") }}"></textarea>
-            </div>
-
-            <button type="submit" class="i-btn btn--dark btn--xl pill w-100 submit-btn mt-3">
-              {{ translate("Submit") }}
+            <button type="submit" class="nv-contact-submit">
+              <span>{{ translate("Submit Inquiry") }}</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </button>
           </form>
         </div>

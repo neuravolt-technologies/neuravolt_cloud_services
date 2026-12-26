@@ -12,7 +12,13 @@
 
     <div class="work-process-wrapper">
       <ul class="work-process-list">
-        @foreach($workflow_element as $element)
+        @php
+          $sortedWorkflowElements = collect($workflow_element ?? [])->sortBy(function($el) {
+            $heading = (string) ($el->section_value['heading'] ?? '');
+            return preg_match('/^\s*(\d+)/', $heading, $m) ? (int) $m[1] : 999;
+          });
+        @endphp
+        @foreach($sortedWorkflowElements as $element)
 
         <li class="work-process-item fade-item">
           <div class="work-process-content">
@@ -22,12 +28,6 @@
                 {{ $element->section_value['item_one']['process'] ?? 'N\A'}}
               </p>
             </div>
-          </div>
-
-          <div class="flex-shrink-0">
-            <button class="work-process-action">
-              <i class="bi bi-arrow-up-right"></i>
-            </button>
           </div>
 
           <div class="work-process-img">

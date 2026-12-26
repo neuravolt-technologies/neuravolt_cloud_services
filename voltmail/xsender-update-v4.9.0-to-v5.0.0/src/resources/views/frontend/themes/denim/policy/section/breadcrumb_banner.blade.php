@@ -5,7 +5,7 @@
         
         <div class="breadcrumb-bottom">
           <div>
-            <h2 class="breadcrumb-title title-anim">{{getTranslatedArrayValue(@$page_content->section_value, 'heading') }}</h2>
+            <h1 class="breadcrumb-title title-anim">{{getTranslatedArrayValue(@$page_content->section_value, 'heading') }}</h1>
 
             <div class="breadcrumb-actions mt-4">
               <nav aria-label="breadcrumb">
