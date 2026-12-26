@@ -1,10 +1,10 @@
-<section class="breadcrumb-banner pt-120 pb-120">
+<section class="breadcrumb-banner breadcrumb-banner--blog pt-120 pb-120">
   <div class="container-fluid container-wrapper">
     <div class="banner-wrapper">
       <div class="breadcrumb-content">
         <div class="breadcrumb-bottom">
           <div>
-            <h2 class="breadcrumb-title title-anim">{{getTranslatedArrayValue(@$blog_content->section_value, 'heading') }}</h2>
+            <h1 class="breadcrumb-title title-anim">{{getTranslatedArrayValue(@$blog_content->section_value, 'heading') }}</h1>
             <div class="breadcrumb-actions mt-4">
               <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">

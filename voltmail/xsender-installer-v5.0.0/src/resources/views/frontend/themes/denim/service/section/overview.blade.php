@@ -26,8 +26,6 @@ $featureWhatsAppElementContent = array_values(array_filter($service_feature_elem
     <div class="our-service-list">
       @if($fixedSmsContent)
         <a href="{{ route("service", ["type" => "sms"]) }}" class="our-service-item fade-item">
-          <span class="our-service-item-count">{{ translate("01") }}</span>
-
           <div class="service-content mt-3">
             <div class="service-title">
               <h4>{{ translate($fixedSmsContent->section_value['heading']) }}</h4>
@@ -39,7 +37,7 @@ $featureWhatsAppElementContent = array_values(array_filter($service_feature_elem
               </p>
               <ul>
                 @foreach($featureSmsElementContent as $content)
-                  <li><span></span> {{ $content->section_value['heading'] }}</li>
+                  <li>{{ $content->section_value['heading'] }}</li>
                 @endforeach
               </ul>
             </div>
@@ -48,8 +46,6 @@ $featureWhatsAppElementContent = array_values(array_filter($service_feature_elem
       @endif
       @if($fixedEmailContent)
       <a href="{{ route("service", ["type" => "email"]) }}" class="our-service-item fade-item">
-        <span class="our-service-item-count">{{ translate("02") }}</span>
-
         <div class="service-content mt-3">
           <div class="service-title">
             <h4>{{ translate($fixedEmailContent->section_value['heading']) }}</h4>
@@ -61,7 +57,7 @@ $featureWhatsAppElementContent = array_values(array_filter($service_feature_elem
             </p>
             <ul>
               @foreach($featureEmailElementContent as $content)
-                <li><span></span> {{ $content->section_value['heading'] }}</li>
+                <li>{{ $content->section_value['heading'] }}</li>
               @endforeach
             </ul>
           </div>
@@ -70,8 +66,6 @@ $featureWhatsAppElementContent = array_values(array_filter($service_feature_elem
       @endif
       @if($fixedWhatsappContent)
       <a href="{{ route("service", ["type" => "whatsapp"]) }}" class="our-service-item fade-item">
-        <span class="our-service-item-count">{{ translate("03") }}</span>
-
         <div class="service-content mt-3">
           <div class="service-title">
             <h4>{{ translate($fixedWhatsappContent->section_value['heading']) }}</h4>
@@ -83,7 +77,7 @@ $featureWhatsAppElementContent = array_values(array_filter($service_feature_elem
             </p>
             <ul>
               @foreach($featureEmailElementContent as $content)
-                <li><span></span> {{ $content->section_value['heading'] }}</li>
+                <li>{{ $content->section_value['heading'] }}</li>
               @endforeach
             </ul>
           </div>

@@ -31,12 +31,16 @@ html {
   scroll-behavior: smooth;
 }
 
+[id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   font-family: var(--font-main);
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
 }
@@ -118,9 +122,9 @@ header {
 }
 
 .logo-brand img {
-  height: 32px;
+  height: 40px;
   width: auto;
-  max-width: 165px;
+  max-width: 180px;
   object-fit: contain;
   display: block;
 }
@@ -298,7 +302,7 @@ header {
 
 /* Hero Section */
 .hero {
-  padding: 90px 0 60px;
+  padding: 64px 0 56px;
   text-align: center;
 }
 
@@ -374,7 +378,10 @@ header {
 }
 
 .trust-item svg {
+  width: 18px;
+  height: 18px;
   color: var(--primary);
+  flex-shrink: 0;
 }
 
 /* Section Header */
@@ -511,6 +518,8 @@ header {
 }
 
 .bento-features li svg {
+  width: 16px;
+  height: 16px;
   color: var(--primary);
   flex-shrink: 0;
   margin-top: 3px;
@@ -535,6 +544,18 @@ header {
   height: 500px;
   background: radial-gradient(circle, rgba(255, 85, 0, 0.1) 0%, rgba(8, 12, 20, 0) 70%);
   pointer-events: none;
+}
+
+.guardian-section .btn-secondary {
+  background: #FFFFFF;
+  color: #0F172A !important;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.guardian-section .btn-secondary:hover {
+  background: #F1F5F9;
+  color: #0F172A !important;
+  border-color: #FFFFFF;
 }
 
 .guardian-grid {
@@ -720,6 +741,7 @@ header {
   letter-spacing: 0.06em;
   padding: 4px 14px;
   border-radius: 9999px;
+  white-space: nowrap;
   box-shadow: 0 4px 10px rgba(255, 85, 0, 0.3);
 }
 
@@ -755,21 +777,36 @@ header {
 
 .price-specs {
   list-style: none;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
   flex-grow: 1;
 }
 
 .price-specs li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   font-size: 0.9rem;
+  line-height: 1.45;
   color: #334155;
   margin-bottom: 12px;
 }
 
 .price-specs li svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
   color: var(--primary);
+  flex-shrink: 0;
+}
+
+#emailVerifiedBadge svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
   flex-shrink: 0;
 }
 
@@ -814,7 +851,7 @@ header {
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 20px;
+  padding: 12px 16px;
 }
 
 .modal-overlay.active {
@@ -833,20 +870,30 @@ header {
   box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
   border-radius: 20px;
   width: 100%;
-  max-width: 520px;
-  padding: 36px 32px;
+  max-width: 560px;
+  max-height: 96vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 20px 26px;
   position: relative;
+}
+
+.modal-card::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .modal-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 14px;
+  right: 14px;
   background: #F1F5F9;
   border: 1px solid #E2E8F0;
   color: var(--text-muted);
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -861,13 +908,14 @@ header {
 }
 
 .modal-header {
-  margin-bottom: 24px;
+  margin-bottom: 12px;
+  padding-right: 36px;
 }
 
 .modal-header h3 {
-  font-size: 1.5rem;
+  font-size: 1.32rem;
   font-weight: 800;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -876,19 +924,20 @@ header {
 
 .modal-header p {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
 }
 
 .form-group {
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .form-group label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #334155;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .form-input, .form-select, .form-textarea {
@@ -896,9 +945,9 @@ header {
   background: #F8FAFC;
   border: 1px solid #CBD5E1;
   border-radius: 8px;
-  padding: 11px 14px;
+  padding: 8px 12px;
   color: #0F172A;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-family: inherit;
   transition: var(--transition);
 }
@@ -911,18 +960,19 @@ header {
 }
 
 .form-textarea {
-  resize: vertical;
-  min-height: 80px;
+  resize: none;
+  min-height: 50px;
+  height: 52px;
 }
 
 .modal-footer {
-  margin-top: 26px;
+  margin-top: 12px;
 }
 
 .modal-footer .btn {
   width: 100%;
-  padding: 13px;
-  font-size: 1rem;
+  padding: 11px 16px;
+  font-size: 0.94rem;
 }
 
 /* Modal Success State */
@@ -963,10 +1013,62 @@ header {
    Enterprise Corporate Dark Footer (Parent Company Standard)
    ========================================================================== */
 footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 64px 0 28px;
-  background: #080B11;
+  background: #0B0B0B;
   color: #F8FAFC;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/footer-team-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05);
+  opacity: 0.42;
+  filter: contrast(1.15) brightness(0.9);
+  pointer-events: none;
+  z-index: 0;
+}
+
+footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 90, 31, 0.14), transparent 70%),
+    linear-gradient(to top, rgba(11, 11, 11, 0.96) 0%, rgba(11, 11, 11, 0.62) 50%, rgba(11, 11, 11, 0.78) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+footer .logo-brand {
+  display: inline-flex !important;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  margin-bottom: 14px !important;
+}
+
+footer .logo-brand img {
+  height: 42px !important;
+  width: auto !important;
+  max-width: 200px !important;
+  object-fit: contain;
+  filter: none !important;
+  display: block;
 }
 
 .footer-grid {
@@ -1363,6 +1465,7 @@ footer {
 
 /* Modal Context Category Badge */
 .modal-badge-wrapper {
+  display: none !important;
   margin-bottom: 8px;
 }
 
@@ -2522,6 +2625,1340 @@ footer {
   font-weight: 600;
 }
 
+/* ==========================================================================
+   Site-Wide Visual, Contrast & Responsive Polish
+   ========================================================================== */
+.hero h1 {
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  line-height: 1.15;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  margin: 0 auto 32px;
+}
+
+.trust-bar {
+  gap: 28px;
+  margin-bottom: 64px;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.section-header p {
+  font-size: clamp(0.96rem, 1.2vw, 1.06rem);
+  line-height: 1.6;
+}
+
+.bento-grid {
+  margin-bottom: 72px;
+}
+
+.stacks-section {
+  padding: 68px 0;
+}
+
+.guardian-section {
+  padding: 72px 0;
+}
+
+.guardian-content h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+}
+
+.pricing-section {
+  padding: 72px 0;
+}
+
+.pricing-tabs {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.price-card p.plan-desc {
+  min-height: auto;
+  line-height: 1.5;
+}
+
+.price-card .btn {
+  width: 100%;
+}
+
+.billing-toggle-container {
+  flex-wrap: wrap;
+  padding-inline: 12px;
+  text-align: center;
+}
+
+.scorecard-metrics-grid,
+.iron-dome-grid,
+.feature-showcase-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.remediation-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.comparison-table-wrapper,
+.specs-table-wrapper,
+.compare-table-wrapper {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Improved Footer Contrast Over Team Background Photo */
+.footer-brand p,
+.footer-office-card .office-card-address,
+.footer-col ul li a,
+.footer-bottom {
+  color: #CBD5E1;
+}
+
+.footer-col ul li a:hover {
+  color: #FF7722;
+}
+
+.footer-bottom-socials a {
+  color: #CBD5E1;
+}
+
+/* Responsive Refinements */
+@media (max-width: 1200px) and (min-width: 992px) {
+  .nav-wrapper {
+    width: 100%;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 992px) {
+  .bento-grid,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand p {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 42px 0 38px;
+  }
+
+  .hero-actions {
+    margin-bottom: 36px;
+  }
+
+  .trust-bar {
+    gap: 14px 20px;
+    padding: 18px 0;
+    margin-bottom: 44px;
+  }
+
+  .bento-card,
+  .stack-card,
+  .price-card,
+  .ai-app-card,
+  .remediation-card {
+    padding: 24px 20px;
+  }
+
+  .bento-grid {
+    margin-bottom: 52px;
+  }
+
+  .stacks-section,
+  .guardian-section,
+  .pricing-section {
+    padding: 52px 0;
+  }
+
+  .guardian-grid {
+    gap: 32px;
+  }
+
+  .iron-dome-banner {
+    padding: 28px 20px;
+    margin: 40px 0;
+    border-radius: 18px;
+  }
+
+  .guardian-scorecard-card {
+    padding: 22px 18px;
+  }
+
+  .reach-banner {
+    padding: 26px 20px;
+    margin-top: 34px;
+    gap: 20px;
+  }
+
+  .reach-banner-content h3 {
+    font-size: 1.4rem;
+  }
+
+  .comparison-table th,
+  .comparison-table td,
+  .specs-table th,
+  .specs-table td,
+  .compare-table th,
+  .compare-table td {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+
+  .faq-question {
+    padding: 16px 18px;
+    font-size: 0.96rem;
+    gap: 12px;
+  }
+
+  .faq-answer {
+    padding: 0 18px;
+  }
+
+  .faq-item.active .faq-answer {
+    padding-bottom: 18px;
+  }
+
+  .ai-model-section {
+    padding: 28px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .modal-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+}
+
+/* ==========================================================================
+   Guardian SRE Page Refinements (Hero Logo, 4-Card Row, Full Comparison Table)
+   ========================================================================== */
+.guardian-hero-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 16px;
+  padding: 14px 28px;
+  margin: 0 auto 24px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+}
+
+.guardian-hero-logo {
+  height: 82px;
+  width: auto;
+  max-width: 320px;
+  object-fit: contain;
+  display: block;
+  filter: contrast(1.08) saturate(1.08);
+}
+
+@media (max-width: 575.98px) {
+  .guardian-hero-logo-wrap {
+    padding: 10px 18px;
+  }
+
+  .guardian-hero-logo {
+    height: 64px;
+    max-width: 240px;
+  }
+}
+
+/* 4 cards in 1 horizontal row on desktop/laptop */
+@media (min-width: 1024px) {
+  .remediation-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px;
+  }
+
+  .remediation-card {
+    padding: 20px 18px;
+    gap: 12px;
+  }
+
+  .remediation-card h3 {
+    font-size: 1.04rem;
+    line-height: 1.3;
+  }
+
+  .remediation-card p,
+  .remediation-bullets li {
+    font-size: 0.83rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 1023.98px) and (min-width: 641px) {
+  .remediation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Complete Comparison Table: fit 100% on screen without cutting either side */
+.guardian-comparison-wrapper {
+  overflow-x: visible;
+}
+
+.comparison-table-full {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.comparison-table-full th,
+.comparison-table-full td {
+  padding: 12px 10px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  vertical-align: top;
+}
+
+.comparison-table-full th {
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.comparison-table-full .table-badge-champion {
+  display: inline-block;
+  margin-left: 0;
+  margin-top: 4px;
+  font-size: 0.66rem;
+  padding: 2px 6px;
+}
+
+.comparison-table-full .table-tag-yes,
+.comparison-table-full .table-tag-no,
+.comparison-table-full .table-tag-partial {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  align-items: flex-start;
+}
+
+.comparison-table-full td svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639.98px) {
+  .guardian-comparison-wrapper {
+    overflow-x: auto;
+  }
+
+  .comparison-table-full {
+    min-width: 640px;
+    table-layout: auto;
+  }
+}
+
+/* ==========================================================================
+   Mobile-Only Whole-Website Polish (max-width: 991.98px / 767.98px / 575.98px)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body::before,
+  body::after {
+    max-width: 90vw;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  /* Floating Pill Header & Mobile Drawer */
+  header {
+    top: 10px;
+    padding: 0 12px;
+  }
+
+  .nav-wrapper {
+    width: 100%;
+    height: 52px;
+    padding: 4px 8px 4px 12px;
+    gap: 8px;
+  }
+
+  .logo-brand img {
+    height: 28px;
+    max-width: 132px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-cta-btn {
+    padding: 7px 13px;
+    font-size: 0.78rem;
+  }
+
+  .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  .mobile-drawer {
+    width: min(300px, 86vw);
+    padding: 20px;
+  }
+
+  .mobile-nav-links {
+    padding: 14px 0;
+    gap: 4px;
+  }
+
+  .mobile-nav-links a {
+    padding: 11px 12px;
+    font-size: 0.96rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.55);
+    border-radius: 8px;
+  }
+
+  .bento-grid,
+  .pricing-grid,
+  .guardian-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stack-grid,
+  .ai-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .footer-brand,
+  .footer-offices-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  [id] {
+    scroll-margin-top: 76px;
+  }
+
+  /* Hero & Trust Bar */
+  .hero {
+    padding: 34px 0 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 7.2vw, 2.25rem) !important;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem !important;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .trust-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+    padding: 16px 0;
+    margin-bottom: 36px;
+    text-align: left;
+  }
+
+  .trust-item {
+    font-size: 0.82rem;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .trust-item svg {
+    margin-top: 2px;
+  }
+
+  /* Section Headers */
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.45rem, 6vw, 1.85rem) !important;
+  }
+
+  .section-header p {
+    font-size: 0.92rem !important;
+  }
+
+  /* Cards & Product Grids */
+  .bento-grid {
+    margin-bottom: 44px;
+  }
+
+  .stack-grid,
+  .ai-apps-grid,
+  .ai-pillars-grid,
+  .remediation-grid,
+  .scorecard-metrics-grid,
+  .iron-dome-grid,
+  .feature-showcase-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .bento-card,
+  .stack-card,
+  .price-card,
+  .ai-app-card,
+  .remediation-card,
+  .ai-pillar-card {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .bento-card-header {
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+
+  .bento-card-header img {
+    height: 34px;
+    max-width: 150px;
+  }
+
+  .bento-card h3,
+  .stack-card h3,
+  .ai-app-card h3,
+  .price-card h3 {
+    font-size: 1.18rem;
+  }
+
+  .price-value {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .price-specs {
+    margin-bottom: 18px;
+    padding-top: 14px;
+  }
+
+  .price-specs li,
+  .stack-features li,
+  .ai-app-features li,
+  .bento-features li {
+    font-size: 0.85rem;
+    margin-bottom: 9px;
+  }
+
+  /* Pricing Switcher & Billing Toggle */
+  .tabs-wrapper {
+    margin-bottom: 24px;
+  }
+
+  .pricing-tabs {
+    width: 100%;
+    padding: 5px;
+    gap: 6px;
+  }
+
+  .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+  }
+
+  .billing-toggle-container {
+    margin: 18px 0;
+    gap: 10px;
+  }
+
+  .billing-label {
+    font-size: 0.86rem;
+  }
+
+  .annual-save-badge {
+    margin-left: 4px;
+    font-size: 0.7rem;
+    padding: 2px 7px;
+  }
+
+  /* Guardian SRE Section & Scorecard */
+  .stacks-section,
+  .guardian-section,
+  .pricing-section {
+    padding: 48px 0;
+  }
+
+  .guardian-content h2 {
+    font-size: clamp(1.55rem, 6.2vw, 2rem) !important;
+    margin-bottom: 14px;
+  }
+
+  .guardian-content p.lead {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .guardian-content p.text {
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+  }
+
+  .pillars-2x2 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pillar-box {
+    padding: 18px;
+  }
+
+  .guardian-scorecard-card {
+    padding: 20px 16px;
+    margin: 24px 0 36px;
+    border-radius: 16px;
+  }
+
+  .scorecard-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+  }
+
+  .scorecard-main-score {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+
+  .iron-dome-banner {
+    padding: 24px 18px;
+    margin: 32px 0;
+    border-radius: 18px;
+  }
+
+  .iron-dome-item {
+    padding: 18px;
+  }
+
+  /* Reach Banner & AI Models */
+  .reach-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 18px;
+    margin-top: 28px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+
+  .reach-banner-content h3 {
+    font-size: 1.28rem;
+  }
+
+  .reach-banner .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ai-model-section {
+    padding: 24px 16px;
+    margin-top: 28px;
+    border-radius: 16px;
+  }
+
+  .ai-model-pills {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .model-pill {
+    padding: 8px 13px;
+    font-size: 0.8rem;
+  }
+
+  /* Tables, FAQs & Legal Pages */
+  .comparison-table-wrapper,
+  .specs-table-wrapper,
+  .compare-table-wrapper {
+    margin-top: 24px;
+    border-radius: 14px;
+  }
+
+  .faq-question {
+    padding: 16px;
+    font-size: 0.94rem;
+  }
+
+  .faq-answer {
+    padding: 0 16px;
+    font-size: 0.88rem;
+  }
+
+  .faq-item.active .faq-answer {
+    padding-bottom: 16px;
+  }
+
+  main.container {
+    padding: 36px 16px 64px !important;
+  }
+
+  main.container h1 {
+    font-size: clamp(1.6rem, 6.5vw, 2rem) !important;
+  }
+
+  main.container > div[style*="padding: 40px"] {
+    padding: 22px 18px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-card {
+    padding: 18px 16px;
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+
+  .modal-header h3 {
+    font-size: 1.15rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 44px 0 24px;
+  }
+
+  footer .logo-brand {
+    padding: 6px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px !important;
+  }
+
+  footer .logo-brand img {
+    height: 32px !important;
+    max-width: 150px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+    font-size: 0.82rem;
+    margin: 10px 0 14px;
+  }
+
+  .footer-newsletter {
+    max-width: 100%;
+  }
+
+  .footer-col ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+
+  .footer-col ul li {
+    margin-bottom: 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 18px;
+    font-size: 0.78rem;
+  }
+
+  /* WhatsApp Floating Button */
+  .whatsapp-float-btn {
+    bottom: 16px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .whatsapp-float-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  header {
+    top: 8px;
+    padding: 0 10px;
+  }
+
+  .nav-wrapper {
+    height: 50px;
+    padding: 4px 6px 4px 10px;
+    gap: 6px;
+  }
+
+  .logo-brand img {
+    height: 26px;
+    max-width: 112px;
+  }
+
+  .nav-cta-btn {
+    padding: 6px 11px;
+    font-size: 0.74rem;
+  }
+
+  .nav-cta-btn span.cta-full {
+    display: none;
+  }
+
+  .nav-cta-btn span.cta-short {
+    display: inline !important;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn,
+  .guardian-content .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .trust-bar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #leadCaptureForm div[style*="display: flex"] {
+    flex-wrap: wrap;
+  }
+
+  #leadCaptureForm div[style*="display: flex"] > button {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---- The closed phone menu must not widen the page ---- */
+html, body {
+  overflow-x: clip;
+}
+
+.mobile-drawer:not(.active) {
+  visibility: hidden;
+}
+
+/* ---- Phones: keep the laptop arrangement ---- */
+@media (max-width: 767.98px) {
+  /* Card rows stay side by side and swipe sideways */
+  .bento-grid,
+  .stack-grid,
+  .pricing-grid,
+  .ai-apps-grid,
+  .remediation-grid,
+  .ai-pillars-grid,
+  .iron-dome-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+    gap: 12px !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block: 14px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bento-grid > *,
+  .stack-grid > *,
+  .pricing-grid > *,
+  .ai-apps-grid > *,
+  .remediation-grid > *,
+  .ai-pillars-grid > *,
+  .iron-dome-grid > * {
+    flex: 0 0 82% !important;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Small items stay in two columns */
+  .pillars-2x2,
+  .scorecard-metrics-grid,
+  .ai-model-pills {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .pillars-2x2 > *,
+  .scorecard-metrics-grid > * {
+    min-width: 0;
+    padding: 12px !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Buttons side by side, as on laptop */
+  .hero-actions,
+  .guardian-actions {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center;
+    gap: 8px !important;
+  }
+
+  .hero-actions > *,
+  .guardian-actions > * {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
+    padding-inline: 10px !important;
+    font-size: 0.8rem !important;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Shorter footer: link columns side by side */
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 16px !important;
+  }
+
+  .footer-grid > :first-child,
+  .footer-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid a {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Phones: these sections lost their side margins, so text touched the screen edges */
+@media (max-width: 767.98px) {
+  .hero.container,
+  .stacks-section.container,
+  .pricing-section.container {
+    padding-inline: 16px;
+  }
+}
+
+/* Phones: footer sections are full width, each with its links in two columns */
+@media (max-width: 767.98px) {
+  .footer-grid > * {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+
+  .footer-grid li {
+    margin: 0;
+  }
+}
 
 
+/* ---- One font everywhere (buttons and fields used the system font) ---- */
+button, input, select, textarea, code, kbd, pre, samp, svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
 
+/* ---- Same text styles in every card ---- */
+:is(.bento-grid, .stack-grid, .pricing-grid, .ai-apps-grid, .remediation-grid, .ai-pillars-grid, .iron-dome-grid, .pillars-2x2, .scorecard-metrics-grid, .faq-container) > * h3,
+:is(.bento-grid, .stack-grid, .pricing-grid, .ai-apps-grid, .remediation-grid, .ai-pillars-grid, .iron-dome-grid, .pillars-2x2, .scorecard-metrics-grid, .faq-container) > * h4 {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: normal !important;
+}
+
+:is(.bento-grid, .stack-grid, .pricing-grid, .ai-apps-grid, .remediation-grid, .ai-pillars-grid, .iron-dome-grid, .pillars-2x2, .scorecard-metrics-grid, .faq-container) > * p {
+  font-size: 0.9rem !important;
+  line-height: 1.65 !important;
+}
+
+:is(.bento-grid, .stack-grid, .pricing-grid, .ai-apps-grid, .remediation-grid, .ai-pillars-grid, .iron-dome-grid, .pillars-2x2, .scorecard-metrics-grid, .faq-container) > * li {
+  font-size: 0.86rem !important;
+  line-height: 1.55 !important;
+}
+
+/* ---- Navbar: links stay centred in the same place on every page ---- */
+.nav-links a,
+.nav-links a.active {
+  font-weight: 500 !important;
+}
+
+@media (min-width: 1150px) {
+  header .nav-wrapper {
+    position: relative;
+    justify-content: space-between !important;
+  }
+
+  /* Centred on the bar itself, so the buttons beside it cannot push it around */
+  header .nav-wrapper > .nav-pill-tray {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+
+/* ---- Phones: compact footer ---- */
+@media (max-width: 767.98px) {
+  footer {
+    padding-block: 24px 16px !important;
+  }
+
+  footer .footer-grid {
+    gap: 14px !important;
+    margin-bottom: 14px !important;
+  }
+
+  footer .footer-brand p {
+    margin-bottom: 8px;
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+  }
+
+  footer .footer-contact-row {
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+  }
+
+  footer .footer-newsletter {
+    margin-block: 8px;
+  }
+
+  footer .footer-newsletter input,
+  footer .footer-newsletter button {
+    padding-block: 6px;
+    font-size: 0.75rem;
+  }
+
+  footer .footer-social-row {
+    margin: 0;
+  }
+
+  footer .footer-social-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  footer h4 {
+    margin-bottom: 6px !important;
+    font-size: 0.72rem !important;
+  }
+
+  footer .footer-office-card {
+    margin: 0;
+    padding: 6px 10px;
+  }
+
+  footer .office-card-address {
+    margin: 0;
+    font-size: 0.73rem !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Links flow in rows instead of one tall column */
+  footer .footer-col ul {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 2px 14px !important;
+  }
+
+  footer .footer-col li {
+    margin: 0 !important;
+    font-size: 0.75rem;
+    line-height: 1.9;
+  }
+
+  footer .footer-col a {
+    font-size: 0.75rem !important;
+  }
+
+  footer .footer-bottom {
+    gap: 4px;
+    padding-top: 10px;
+    font-size: 0.72rem;
+  }
+
+  /* These repeat the social buttons shown above */
+  footer .footer-bottom-socials {
+    display: none;
+  }
+}
+
+/* Phones: tighter still */
+@media (max-width: 767.98px) {
+  footer .footer-brand p,
+  footer .footer-offices-col h4 {
+    display: none;
+  }
+
+  footer .logo-brand {
+    margin-bottom: 6px !important;
+  }
+
+  footer .footer-grid {
+    gap: 10px !important;
+  }
+
+  footer .footer-col li {
+    line-height: 1.6;
+  }
+
+  footer h4 {
+    margin-bottom: 3px !important;
+  }
+}
+
+/* ---- One font and the same letter and word spacing everywhere ---- */
+*,
+*::before,
+*::after,
+*::placeholder {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  hyphens: manual !important;
+}
+
+/* Justifying stretches the gaps unevenly, so justified text is aligned normally */
+p,
+li {
+  text-justify: none;
+}
+
+/* ---- Larger, distinct icons ---- */
+.trust-item svg.ui-icon {
+  width: 24px !important;
+  height: 24px !important;
+  color: var(--primary);
+}
+
+.pillar-category-icon,
+.ai-pillar-icon,
+.remediation-icon,
+.pillar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pillar-category-icon svg.ui-icon,
+.ai-pillar-icon svg.ui-icon,
+.remediation-icon svg.ui-icon {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.pillar-icon svg.ui-icon {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+.model-pill svg.ui-icon,
+h4 > svg.ui-icon {
+  flex: none;
+  width: 22px !important;
+  height: 22px !important;
+  color: var(--primary);
+}
+
+/* The bottom bar repeated the social icons shown above it */
+.footer-bottom-socials {
+  display: none !important;
+}
+
+/* ---- Phones: footer links as two columns of bullet points ---- */
+@media (max-width: 767.98px) {
+  footer .footer-col ul {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 5px 14px !important;
+  }
+
+  footer .footer-col li {
+    position: relative;
+    padding-left: 12px;
+    line-height: 1.45 !important;
+  }
+
+  footer .footer-col li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  footer h4 {
+    margin-block: 4px 6px !important;
+  }
+}
+
+/* ---- "View ... specifications" link sits centred under its plans ---- */
+.pricing-grid > .product-full-link {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+}
+
+.score-metric-number {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ---- Phones: tidy scorecard, tables and legal headings ---- */
+@media (max-width: 767.98px) {
+  .scorecard-metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .comparison-table-wrapper,
+  .guardian-comparison-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .comparison-table,
+  .comparison-table-full {
+    font-size: 0.74rem !important;
+  }
+
+  .comparison-table th,
+  .comparison-table td,
+  .comparison-table-full th,
+  .comparison-table-full td {
+    padding: 9px 8px !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    vertical-align: top;
+  }
+
+  /* The row names stay in view while the table is swiped */
+  .comparison-table tr > :first-child,
+  .comparison-table-full tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 104px;
+    background: #fff;
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  main h2[style],
+  .container h2[style] {
+    font-size: 1.1rem !important;
+    line-height: 1.35;
+  }
+
+  .specs-table {
+    font-size: 0.76rem;
+  }
+
+  .specs-table th,
+  .specs-table td {
+    padding: 8px !important;
+  }
+}
+
+/* Phones: model names read from the left beside their icons */
+@media (max-width: 767.98px) {
+  .model-pill {
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: left;
+    border-radius: 12px;
+  }
+}

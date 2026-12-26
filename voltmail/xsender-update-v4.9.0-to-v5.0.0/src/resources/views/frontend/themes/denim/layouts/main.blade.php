@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html 
-    lang="{{App::getLocale()}}" 
+    lang="{{ App::getLocale() == 'us' ? 'en' : App::getLocale() }}" 
     dir="{{ site_settings('theme_dir', \App\Enums\StatusEnum::FALSE->status()) == \App\Enums\StatusEnum::FALSE->status() 
                 ? 'ltr' 
                 : 'rtl' }}" 
@@ -15,7 +15,7 @@
 
     @include('partials.content.additional.header.meta_content')
     
-    <title>{{site_settings('site_name')}} - {{@$title}}</title>
+    <title>{{site_settings('site_name')}} - {{ @$title ?: (request()->is('login') ? translate('Sign In') : (request()->is('register') ? translate('Create Account') : translate('Outreach Platform'))) }}</title>
     <link rel="shortcut icon" 
         href="{{showImage(config('setting.file_path.favicon.path').'/'.site_settings('favicon'),config('setting.file_path.favicon.size'))}}" 
         type="image/x-icon">
@@ -40,8 +40,13 @@
                 const finalDir = (storedData.lang !== currentLang) ? autoDir : storedData.dir;
                 
                 // Set direction and theme on html element immediately
+                const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                const initialTheme = (storedData && (storedData.dataTheme === "dark" || storedData.dataTheme === "light"))
+                    ? storedData.dataTheme
+                    : (prefersDark ? "dark" : "light");
                 document.documentElement.setAttribute("dir", finalDir);
-                document.documentElement.setAttribute("lang", currentLang);
+                document.documentElement.setAttribute("lang", currentLang === "us" ? "en" : currentLang);
+                document.documentElement.setAttribute("data-bs-theme", initialTheme);
         
                 // Store asset URLs for later use
                 window.assetUrls = {

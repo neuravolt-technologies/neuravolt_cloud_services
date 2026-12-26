@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NeuraVolt Guardian™ | Autonomous SRE, Infrastructure Defense & Uptime SLA</title>
+  <title>NeuraVolt Guardian | Autonomous SRE & Uptime SLA</title>
   <meta name="description" content="Autonomous self-healing SRE engine providing sub-3s server crash mitigation, Layer 3/4/7 DDoS scrubbing, memory leak defense, and 99.99% uptime guarantees.">
   <base href="/">
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=15">
   <link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
   <link rel="shortcut icon" href="/assets/favicon.ico?v=3">
   <link rel="apple-touch-icon" href="/assets/favicon.png?v=3">
@@ -74,6 +74,12 @@
   }
   </script>
 
+  <link rel="canonical" href="https://neuravolt.cloud/guardian-sre">
+  <meta property="og:title" content="NeuraVolt Guardian | Autonomous SRE &amp; Uptime SLA">
+  <meta property="og:description" content="Autonomous self-healing SRE engine providing sub-3s server crash mitigation, Layer 3/4/7 DDoS scrubbing, memory leak defense, and 99.99% uptime guarantees.">
+  <meta property="og:url" content="https://neuravolt.cloud/guardian-sre">
+  <meta name="twitter:title" content="NeuraVolt Guardian | Autonomous SRE &amp; Uptime SLA">
+  <meta name="twitter:description" content="Autonomous self-healing SRE engine providing sub-3s server crash mitigation, Layer 3/4/7 DDoS scrubbing, memory leak defense, and 99.99% uptime guarantees.">
 </head>
 <body>
 
@@ -81,19 +87,17 @@
   <!-- Floating Island Header (Capsule Pill Design) -->
   <header>
     <div class="nav-wrapper">
-      <a href="../index.html" class="logo-brand">
-        <img src="/assets/logos/neuravolt_cloud_logo.png" alt="NeuraVolt Cloud Services">
+      <a href="/" class="logo-brand">
+        <img src="/assets/logos/neuravolt_cloud_logo.svg" alt="NeuraVolt Cloud Services">
       </a>
-      
-      <!-- Inner Pill Tray for Navigation Links -->
+
       <nav class="nav-pill-tray">
         <ul class="nav-links">
-          <li><a href="../index.html">Home</a></li>
+          <li><a href="/#stacks">Developer Stacks</a></li>
           <li><a href="/cloud-hosting">Cloud Hosting</a></li>
           <li><a href="/vps-hosting">VPS & Compute</a></li>
-          <li><a href="/#stacks">Developer Stacks</a></li>
           <li><a href="/ai-automation-apps">AI Automations</a></li>
-          <li><a href="/guardian-sre">Guardian SRE</a></li>
+          <li><a href="/guardian-sre" class="active">Guardian SRE</a></li>
           <li><a href="/#pricing">All Plans</a></li>
         </ul>
       </nav>
@@ -115,14 +119,9 @@
 
   <!-- Product Hero: Guardian SRE 2.0 -->
   <section class="hero container">
-    <div style="margin-bottom: 24px; display: flex; justify-content: center;">
-      <img src="/assets/logos/guardian_logo_light.png" alt="NeuraVolt Guardian" style="height: 58px; width: auto; max-width: 280px; object-fit: contain;">
+    <div class="guardian-hero-logo-wrap">
+      <img src="/assets/logos/guardian_logo_light.png" alt="NeuraVolt Guardian" class="guardian-hero-logo">
     </div>
-    <div class="hero-badge" style="background: rgba(255, 85, 0, 0.08); border-color: rgba(255, 85, 0, 0.25);">
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      <span style="color: #EA580C; font-weight: 700;">Guardian 2.0 Deployed • Upgraded to 98 / 100 SRE Score • All 117 Tests Passing</span>
-    </div>
-
     <h1>Zero Downtime Infrastructure.<br><span class="gradient-text">Active Threat Remediation & Kernel WAF Shield.</span></h1>
 
     <p class="hero-subtitle">
@@ -131,25 +130,25 @@
 
     <div class="hero-actions">
       <button onclick="openLeadModal('guardian', 'guardian-audit')" class="btn btn-primary">Claim Free SRE Vulnerability Audit →</button>
-      <a href="#plans" class="btn btn-secondary">Explore Guardian 2.0 Coverage</a>
+      <a href="/guardian-sre#plans" class="btn btn-secondary">Explore Guardian 2.0 Coverage</a>
     </div>
 
     <!-- Trust Strip -->
     <div class="trust-bar">
       <div class="trust-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg>
         <span>&lt; 3s Automated Process Recovery</span>
       </div>
       <div class="trust-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
         <span>Host-Level UFW / iptables Kernel WAF</span>
       </div>
       <div class="trust-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.5 13L7 22l5-3 5 3-1.5-9"/><path d="M9.5 8l2 2 3-3"/></svg>
         <span>99.99% Contractual Uptime SLA</span>
       </div>
       <div class="trust-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 14l2 2 4-4"/></svg>
         <span>117 / 117 Automated Tests Passing</span>
       </div>
     </div>
@@ -160,7 +159,6 @@
     <div class="guardian-scorecard-card">
       <div class="scorecard-header">
         <div>
-          <span class="section-tag" style="margin-bottom: 8px;">Audit & Verification Metric</span>
           <h2 style="font-size: 1.7rem; font-weight: 800; color: #0F172A; margin-bottom: 6px;">Scorecard Update: 88 ➔ 98 / 100 🏆</h2>
           <p style="color: #64748B; font-size: 0.92rem;">Engineered for zero-tolerance security, out-of-band execution, and autonomous production healing.</p>
         </div>
@@ -239,7 +237,6 @@
   <!-- Live & Deployed Features Section -->
   <section class="container" style="padding-bottom: 70px;">
     <div class="section-header">
-      <span class="section-tag">Active Remediation Superpowers</span>
       <h2>Naye Features Jo Guardian Ko 98 Par Le Gaye</h2>
       <p>Live, production-tested automated remediation capabilities ready at a single click.</p>
     </div>
@@ -249,9 +246,8 @@
       <div class="remediation-card">
         <div class="remediation-card-header">
           <div class="remediation-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
           </div>
-          <span class="remediation-step-badge">Quarantine & Purge</span>
         </div>
         <h3>1-Click File Quarantine & Permanent Purge</h3>
         <p>Jab bhi koi malicious webshell ya dropper file (<code>wp-content/uploads/*.php</code> ya <code>mu-plugins</code>) flag hoti hai:</p>
@@ -275,9 +271,8 @@
       <div class="remediation-card">
         <div class="remediation-card-header">
           <div class="remediation-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 8l5 5M22 8l-5 5"/></svg>
           </div>
-          <span class="remediation-step-badge">Privilege Defense</span>
         </div>
         <h3>1-Click Rogue Admin Neutralization</h3>
         <p>Agar koi hacker ya vulnerability se unauthorized user WordPress me administrator privileges gain kar le:</p>
@@ -301,9 +296,8 @@
       <div class="remediation-card">
         <div class="remediation-card-header">
           <div class="remediation-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>
           </div>
-          <span class="remediation-step-badge">Database SRE</span>
         </div>
         <h3>1-Click ActionScheduler Bloat Vacuum</h3>
         <p>WooCommerce ya background cron jobs ki wajah se <code>wp_actionscheduler_logs</code> jab millions of rows se bhar jati hain:</p>
@@ -327,9 +321,8 @@
       <div class="remediation-card">
         <div class="remediation-card-header">
           <div class="remediation-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
           </div>
-          <span class="remediation-step-badge">Kernel WAF</span>
         </div>
         <h3>Host-Level Threat Shield (Kernel Dynamic IP Drop)</h3>
         <p>Attacker IP jo continuous 500 errors, brute-force attacks, ya malicious probes kar rahi ho:</p>
@@ -352,10 +345,9 @@
   </section>
 
   <!-- Iron-Dome Differentiator Banner -->
-  <section class="container">
+  <section id="architecture" class="container">
     <div class="iron-dome-banner">
       <div style="max-width: 780px;">
-        <span class="section-tag" style="background: rgba(255, 85, 0, 0.2); color: #FF7722; border-color: rgba(255, 85, 0, 0.4);">Architectural Supremacy</span>
         <h2 style="font-size: 2rem; font-weight: 800; margin-top: 12px; line-height: 1.25;">NeuraVolt Guardian Ka Sabse Bada Differentiator</h2>
         <p style="color: #94A3B8; font-size: 1.05rem; margin-top: 8px;">Traditional plugins aur disconnected monitoring tools infrastructure ko protect kyu nahi kar pate.</p>
       </div>
@@ -363,7 +355,7 @@
       <div class="iron-dome-grid">
         <div class="iron-dome-item">
           <h4>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M4 20a8 8 0 0 1 16 0M12 12V8M12 4v.01M6 8l1 1M18 8l-1 1"/></svg>
             Self-Contained "Iron-Dome"
           </h4>
           <p>Wordfence sirf WordPress dekhta hai; Datadog sirf CPU/RAM dekhta hai; Cloudflare sirf bahar ka traffic dekhta hai. Guardian teeno ko ek jagah bandhta hai: <strong>Bahar ka traffic spike ➔ Nginx error ➔ MySQL load ➔ Server memory ➔ PHP webshell detection ➔ Firewall auto-block.</strong></p>
@@ -371,7 +363,7 @@
 
         <div class="iron-dome-item">
           <h4>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="M11.5 11.5L21 2M16 7l3 3M18.5 4.5l3 3"/></svg>
             Attacker-Proof Architecture
           </h4>
           <p>Agar koi hacker website me malicious file upload kar bhi de, woh Guardian ko <strong>na band kar sakta hai, na delete kar sakta hai</strong>, kyuki Guardian OS background worker layer par isolate rehta hai (out-of-band host privileges).</p>
@@ -379,7 +371,7 @@
 
         <div class="iron-dome-item">
           <h4>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M4 7l-3 7a3.5 3.5 0 0 0 6 0zM20 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg>
             Zero Resource Choke
           </h4>
           <p>Jaha traditional scanners server ko 100% CPU par le jakar crash kar dete hain, Guardian <code>nice -n 19</code>, <code>ionice -c3</code>, memory caps, aur sequential domain delays ke saath chalta hai taaki production traffic hamesha <strong>buttery smooth</strong> rahe.</p>
@@ -391,23 +383,22 @@
   <!-- Complete Market Comparison Table -->
   <section class="container" style="padding-bottom: 80px;">
     <div class="section-header">
-      <span class="section-tag">Market Benchmark</span>
       <h2>Complete Comparison: Guardian vs Market Tools</h2>
       <p>Decisive comparison showing why enterprise infrastructure teams replace expensive fragmented tools with Guardian.</p>
     </div>
 
-    <div class="comparison-table-wrapper">
-      <table class="comparison-table">
+    <div class="comparison-table-wrapper guardian-comparison-wrapper">
+      <table class="comparison-table comparison-table-full">
         <thead>
           <tr>
-            <th style="min-width: 220px;">Feature / Metric</th>
-            <th class="highlight-col" style="min-width: 260px; background: rgba(255, 85, 0, 0.08); color: #EA580C; font-weight: 800;">
+            <th style="width: 16%;">Feature / Metric</th>
+            <th class="highlight-col" style="width: 24%; background: rgba(255, 85, 0, 0.08); color: #EA580C; font-weight: 800;">
               NeuraVolt Guardian (98/100) <span class="table-badge-champion">Champion</span>
             </th>
-            <th style="min-width: 190px;">Wordfence / MalCare</th>
-            <th style="min-width: 190px;">Datadog / Dynatrace</th>
-            <th style="min-width: 190px;">Wazuh / OSSEC (SIEM)</th>
-            <th style="min-width: 190px;">Cloudflare WAF</th>
+            <th style="width: 15%;">Wordfence / MalCare</th>
+            <th style="width: 15%;">Datadog / Dynatrace</th>
+            <th style="width: 15%;">Wazuh / OSSEC (SIEM)</th>
+            <th style="width: 15%;">Cloudflare WAF</th>
           </tr>
         </thead>
         <tbody>
@@ -523,7 +514,6 @@
   <!-- Pricing Plans Section -->
   <section id="plans" class="pricing-section container">
     <div class="section-header">
-      <span class="section-tag">Guardian SRE Tiers</span>
       <h2>SRE Coverage & Audit Options</h2>
       <p>From one-time architectural bottleneck scans to 24/7 autonomous production defense.</p>
     </div>
@@ -583,7 +573,6 @@
   <!-- Guardian FAQs -->
   <section class="container" style="padding-bottom: 90px;">
     <div class="section-header">
-      <span class="section-tag">Frequently Asked Questions</span>
       <h2>Guardian SRE Questions & Answers</h2>
       <p>Everything you need to know about autonomous crash prevention, audits, and SLAs.</p>
     </div>
@@ -648,9 +637,6 @@
       
       <div id="modalFormContent">
         <div class="modal-header">
-          <div class="modal-badge-wrapper">
-            <span id="modalCategoryBadge" class="modal-category-badge">Guardian SRE Cyber Defense</span>
-          </div>
           <h3 id="modalHeading">Request Infrastructure Audit & Defense</h3>
           <p id="modalSubheading">Verify your email to schedule your architecture audit and receive your defense recommendations.</p>
         </div>
@@ -726,7 +712,7 @@
         <!-- 1. Brand & Contact Details -->
         <div class="footer-brand">
           <a href="/" class="logo-brand" style="margin-bottom: 12px; display: inline-block;">
-            <img src="/assets/logos/neuravolt_cloud_logo.png" alt="NeuraVolt Cloud Services" style="height: 36px; width: auto; max-width: 180px; object-fit: contain; filter: brightness(1.1);">
+            <img src="/assets/logos/neuravolt_cloud_logo.svg" alt="NeuraVolt Cloud Services" style="height: 36px; width: auto; max-width: 180px; object-fit: contain; filter: brightness(1.1);">
           </a>
           <p>
             AI-first autonomous cloud infrastructure: ultra-fast Gen4 NVMe hosting, dedicated VPS compute, managed AI agent workflows, and continuous Guardian SRE self-healing defense.
@@ -755,7 +741,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
             <a href="https://wellfound.com/company/neuravolt" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Wellfound">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h18v12H3z"/><path d="M9 8V5h6v3M3 13h18"/></svg>
             </a>
             <a href="https://wa.me/919202243725" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -773,7 +759,6 @@
           <div class="footer-office-card">
             <div class="office-card-header">
               <span class="office-card-title">Registered Office</span>
-              <span class="office-badge badge-legal">Legal</span>
             </div>
             <p class="office-card-address">
               House No 2, Sai Dham Colony, DD Nagar, Gwalior, Madhya Pradesh - 474005, India
@@ -791,7 +776,7 @@
             <li><a href="/n8n-hosting">Managed Automation Nodes</a></li>
             <li><a href="/guardian-sre">Guardian SRE Defense</a></li>
             <li><a href="/#stacks">Developer Stacks</a></li>
-            <li><a href="https://neuravolt.in" target="_blank" rel="noopener">nORBIT Enterprise OS</a></li>
+            <li><a href="https://neuravolt.in/norbit" target="_blank" rel="noopener">nORBIT Enterprise OS</a></li>
             <li><a href="/sla">99.99% Uptime SLA</a></li>
           </ul>
         </div>
@@ -803,7 +788,7 @@
             <li><a href="https://neuravolt.in" target="_blank" rel="noopener">NeuraVolt Technology (Parent)</a></li>
             <li><a href="https://app.neuravolt.cloud" target="_blank" rel="noopener">Client Management Portal</a></li>
             <li><a href="/#pricing">Billing & Plans</a></li>
-            <li><a href="/guardian-sre">Security Architecture</a></li>
+            <li><a href="/guardian-sre#architecture">Security Architecture</a></li>
             <li><a href="mailto:support@neuravolt.cloud">Technical Support Desk</a></li>
             <li><a href="mailto:info@neuravolt.in">Enterprise Sales</a></li>
           </ul>
@@ -1084,15 +1069,16 @@
   <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" onclick="toggleMobileDrawer()"></div>
   <div id="mobileDrawer" class="mobile-drawer">
     <div class="mobile-drawer-header">
-      <img src="/assets/logos/neuravolt_cloud_logo.png" alt="NeuraVolt Cloud" style="height: 32px; width: auto;">
+      <img src="/assets/logos/neuravolt_cloud_logo.svg" alt="NeuraVolt Cloud" style="height: 32px; width: auto;">
       <button class="mobile-drawer-close" onclick="toggleMobileDrawer()">&times;</button>
     </div>
     <ul class="mobile-nav-links">
-      <li><a href="/cloud-hosting">Cloud Hosting</a></li>
-      <li><a href="/vps-hosting">VPS & Compute</a></li>
-      <li><a href="/ai-automation-apps">AI Automations</a></li>
-      <li><a href="/guardian-sre" style="color: #FF7722; font-weight: 700;">Guardian SRE (98/100)</a></li>
-      <li><a href="/#pricing">All Plans</a></li>
+      <li><a href="/#stacks" onclick="toggleMobileDrawer()">Developer Stacks</a></li>
+      <li><a href="/cloud-hosting" onclick="toggleMobileDrawer()">Cloud Hosting</a></li>
+      <li><a href="/vps-hosting" onclick="toggleMobileDrawer()">VPS & Compute</a></li>
+      <li><a href="/ai-automation-apps" onclick="toggleMobileDrawer()">AI Automations</a></li>
+      <li><a href="/guardian-sre" onclick="toggleMobileDrawer()" style="color: #FF7722; font-weight: 700;">Guardian SRE</a></li>
+      <li><a href="/#pricing" onclick="toggleMobileDrawer()">All Plans</a></li>
     </ul>
     <div class="mobile-drawer-actions">
       <a href="https://app.neuravolt.cloud" target="_blank" class="btn btn-secondary btn-sm" style="text-align: center;">Client Login</a>

@@ -85,8 +85,6 @@
               @endphp
               @if($allDisplayFeatures->count() > 0)
 
-              <h6>{{ translate("Scroll Down features") }}</h6>
-
               <ul class="pricing-list">
 
                 @foreach($allDisplayFeatures as $displayFeature)
@@ -122,6 +120,13 @@
               </ul>
               @endif
             </div>
+
+            @if($allDisplayFeatures->count() > 6)
+              <button type="button" class="plan-more-features-btn" data-extra-count="{{ $allDisplayFeatures->count() - 6 }}">
+                <span class="more-features-label">{{ translate("More Features") }} (+{{ $allDisplayFeatures->count() - 6 }})</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+            @endif
 
             <div class="plan-action">
               <a href="{{ route("login") }}" class="i-btn btn--primary btn--xl pill w-100">

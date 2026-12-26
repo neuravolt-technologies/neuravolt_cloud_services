@@ -130,21 +130,22 @@
 
     const isSelectedTheme = () => {
         const storedData = getLocalStorageData();
-        if (storedData) {
-            const currentTheme = storedData.dataTheme;
-            rootHtml.setAttribute("data-bs-theme", currentTheme);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const currentTheme = (storedData && (storedData.dataTheme === 'dark' || storedData.dataTheme === 'light'))
+            ? storedData.dataTheme
+            : (rootHtml.getAttribute("data-bs-theme") || (prefersDark ? 'dark' : 'light'));
 
-            const activeIcon = document.querySelector('#theme-toggle > i');
-            if (activeIcon) {
-                activeIcon.className = currentTheme === 'dark' ? ' bi-brightness-high' : 'bi-moon-fill';
-            }
+        rootHtml.setAttribute("data-bs-theme", currentTheme);
+
+        const activeIcon = document.querySelector('#theme-toggle > i');
+        if (activeIcon) {
+            activeIcon.className = currentTheme === 'dark' ? 'bi-brightness-high' : 'bi-moon-fill';
         }
-
     }
 
     if (document.readyState === 'loading') {
-        window.addEventListener('DOMContentLoaded',
-            isSelectedTheme
-        )
+        window.addEventListener('DOMContentLoaded', isSelectedTheme);
+    } else {
+        isSelectedTheme();
     }
 }())

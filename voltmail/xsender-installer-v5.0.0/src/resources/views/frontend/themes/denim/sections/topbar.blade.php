@@ -88,7 +88,7 @@
             @auth
               <a href="{{ route('user.dashboard') }}" class="i-btn btn--primary btn--xl pill"> {{ translate("My Account") }} </a>
             @else
-              <a href="{{route('login')}}" class="fs-16 fw-semibold text-dark">
+              <a href="{{route('login')}}" class="fs-16 fw-semibold text-reset">
                 {{ translate("Sign in") }}
               </a>
               @if(site_settings("onboarding_bonus") == \App\Enums\StatusEnum::TRUE->status())

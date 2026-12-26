@@ -6,7 +6,8 @@
           <div class="banner-content pe-xxl-5 me-xxl-5">
             <h1 class="banner-title quote-title">
               @php
-                echo(applyStyleToTitle(getTranslatedArrayValue(@$banner_content->section_value, 'heading'), true ))
+                $heroHeading = getTranslatedArrayValue(@$banner_content->section_value, 'heading');
+                echo preg_replace('/^\s*(\S+)/u', '<span class="hero-stop-accent">$1</span>', e($heroHeading), 1);
               @endphp
             </h1>
           </div>

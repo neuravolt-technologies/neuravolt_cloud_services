@@ -8,7 +8,7 @@
           <div class="col-xl-10">
             <div class="blog-detail">
               <div class="detail-img fade-item">
-                 <img src="{{showImage(config("setting.file_path.blog_images.path").'/'.$blog->image,config("setting.file_path.blog_images.size"))}}" alt="{{ $blog->image }}" />
+                 <img src="{{showImage(config("setting.file_path.blog_images.path").'/'.$blog->image,config("setting.file_path.blog_images.size"))}}" alt="{{ $blog->title }}" />
               </div>
 
               <h3 class="blog-detail-title title-anim">
