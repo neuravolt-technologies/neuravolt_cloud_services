@@ -13,7 +13,7 @@ $fixedEmailContent = array_values(array_filter($service_breadcrumb_content, func
 <section class="service pt-120 pb-120">
   <div class="container-fluid container-wrapper">
     <div class="row">
-      <div class="col-xxl-5 col-xl-7 col-md-10 mx-auto">
+      <div class="col-xxl-6 col-xl-8 col-md-10 mx-auto">
         <div class="section-title d-flex flex-column align-items-center text-center">
           <h3 class="title-anim">
             {{getTranslatedArrayValue(@$service_menu_common->section_value, 'heading') }}
@@ -24,11 +24,45 @@ $fixedEmailContent = array_values(array_filter($service_breadcrumb_content, func
     
     <div class="service-list">
       <div class="row g-4">
+        @if($fixedEmailContent)
+        <div class="col-xl-4 col-md-6">
+          <a href="{{ route('service', ['type' => 'email']) }}" class="service-item fade-item">
+            <div class="service-title">
+              <span><i class="bi bi-envelope-check-fill" style="color: #2563eb;"></i></span>
+              <h4>
+                {{ translate($fixedEmailContent->section_value['heading']) }}
+              </h4>
+            </div>
+
+            <p class="service-description">
+              {{ translate($fixedEmailContent->section_value['sub_heading']) }}
+            </p>
+          </a>
+        </div>
+        @endif
+
+        @if($fixedWhatsappContent)
+        <div class="col-xl-4 col-md-6">
+          <a href="{{ route('service', ['type' => 'whatsapp']) }}" class="service-item fade-item">
+            <div class="service-title">
+              <span><i class="bi bi-whatsapp" style="color: #25D366;"></i></span>
+              <h4>
+                {{ translate($fixedWhatsappContent->section_value['heading']) }}
+              </h4>
+            </div>
+
+            <p class="service-description">
+              {{ translate($fixedWhatsappContent->section_value['sub_heading']) }}
+            </p>
+          </a>
+        </div>
+        @endif
+
         @if($fixedSmsContent)
         <div class="col-xl-4 col-md-6">
-          <a href="./sms.html" class="service-item fade-item">
+          <a href="{{ route('service', ['type' => 'sms']) }}" class="service-item fade-item">
             <div class="service-title">
-              <span><i class="bi bi-chat-text"></i></span>
+              <span><i class="bi bi-chat-left-dots-fill" style="color: #059669;"></i></span>
               <h4>
                 {{ translate($fixedSmsContent->section_value['heading']) }}
               </h4>
@@ -39,36 +73,6 @@ $fixedEmailContent = array_values(array_filter($service_breadcrumb_content, func
             </p>
           </a>
         </div>
-        @endif
-        @if($fixedWhatsappContent)
-          <div class="col-xl-4 col-md-6">
-            <a href="./email.html" class="service-item fade-item">
-              <div class="service-title">
-                <span><i class="bi bi-envelope"></i></span>
-                <h4>{{ translate($fixedWhatsappContent->section_value['heading']) }}</h4>
-                
-              </div>
-
-              <p class="service-description">
-                {{ translate($fixedWhatsappContent->section_value['sub_heading']) }}
-              </p>
-            </a>
-          </div>
-        @endif
-
-        @if($fixedEmailContent)
-          <div class="col-xl-4 col-md-6">
-            <a href="./whatsapp.html" class="service-item fade-item">
-              <div class="service-title">
-                <span><i class="bi bi-whatsapp"></i></span>
-                <h4>{{ translate($fixedEmailContent->section_value['heading']) }}</h4>
-              </div>
-
-              <p class="service-description">
-                {{ translate($fixedEmailContent->section_value['sub_heading']) }}
-              </p>
-            </a>
-          </div>
         @endif
       </div>
     </div>

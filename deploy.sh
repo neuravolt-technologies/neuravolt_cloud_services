@@ -19,7 +19,7 @@ echo "Timestamp: $(date '+%Y-%m-%d %H:%M:%S')"
 echo "=========================================="
 
 # 1. Ensure git repo and sync latest changes
-echo "[1/5] Syncing latest code from branch ${DEPLOY_BRANCH}..."
+echo "[1/6] Syncing latest code from branch ${DEPLOY_BRANCH}..."
 git config --global --add safe.directory "$(pwd)" || true
 
 if [ ! -d ".git" ]; then
@@ -33,7 +33,7 @@ git reset --hard "origin/${DEPLOY_BRANCH}"
 git checkout -B "${DEPLOY_BRANCH}" "origin/${DEPLOY_BRANCH}" || true
 
 # 2. Install dependencies
-echo "[2/5] Installing dependencies..."
+echo "[2/6] Installing dependencies..."
 if [ -f "package-lock.json" ]; then
     npm ci --prefer-offline --no-audit --legacy-peer-deps || npm install --legacy-peer-deps --no-audit
 elif [ -f "pnpm-lock.yaml" ]; then
@@ -53,7 +53,7 @@ if [ -d "app" ] && [ -f "app/package.json" ]; then
 fi
 
 # 3. Production Build
-echo "[3/5] Running production build..."
+echo "[3/6] Running production build..."
 if [ -f "package.json" ] && grep -q '"build":' package.json; then
     npm run build
 fi
@@ -67,7 +67,7 @@ if [ -d "app" ] && [ -f "app/package.json" ]; then
 fi
 
 # 4. PM2 Process Management
-echo "[4/5] Managing PM2 service: ${SERVICE_NAME} on Port ${PORT}..."
+echo "[4/6] Managing PM2 service: ${SERVICE_NAME} on Port ${PORT}..."
 # Determine entry point
 if [ -f "backend/dist/index.js" ]; then
     ENTRY="backend/dist/index.js"
@@ -98,7 +98,16 @@ else
     echo "PM2 is not installed globally; skipping PM2 reload."
 fi
 
-# 5. Reload nv-landing container if docker is available to refresh static landing assets
+# 5. Clean any stale root static files shadowing landing/ & reload nv-landing container
+if [ -f "landing/index.html" ]; then
+    for stale_item in index.html style.css robots.txt sitemap.xml favicon.ico favicon.png dark-fav.png assets; do
+        if [ -e "${stale_item}" ] && ! git ls-files --error-unmatch "${stale_item}" >/dev/null 2>&1; then
+            echo "[5/6] Removing untracked stale root file/dir '${stale_item}' shadowing landing/..."
+            rm -rf "${stale_item}"
+        fi
+    done
+fi
+
 if command -v docker >/dev/null 2>&1 && docker ps | grep -q nv-landing; then
     echo "[5/6] Reloading nv-landing nginx cache..."
     docker exec nv-landing nginx -s reload || true
@@ -106,13 +115,65 @@ else
     echo "[5/6] Skipping nv-landing reload (not running or docker unavailable)"
 fi
 
-# 6. Clear Reach / Voltmail Laravel cache & enforce user permissions
+# 6. Sync Reach / Voltmail tracked files into live voltmail/ directory, clear Laravel cache & enforce ownership
 if [ -d "voltmail/src" ]; then
-    echo "[6/6] Refreshing Reach (Voltmail) Laravel caches & enforcing ownership..."
+    echo "[6/6] Syncing Reach (Voltmail) assets & views and refreshing Laravel caches..."
+    if [ -d "voltmail/xsender-installer-v5.0.0" ]; then
+        for root_file in robots.txt sitemap.xml; do
+            if [ -f "voltmail/xsender-installer-v5.0.0/${root_file}" ]; then
+                cp -f "voltmail/xsender-installer-v5.0.0/${root_file}" "voltmail/${root_file}"
+            fi
+        done
+
+        if [ -d "voltmail/xsender-installer-v5.0.0/assets" ]; then
+            if command -v rsync >/dev/null 2>&1; then
+                rsync -a voltmail/xsender-installer-v5.0.0/assets/ voltmail/assets/
+            else
+                cp -af voltmail/xsender-installer-v5.0.0/assets/. voltmail/assets/
+            fi
+        fi
+
+        if command -v rsync >/dev/null 2>&1; then
+            mkdir -p voltmail/src/resources/views/frontend \
+                     voltmail/src/resources/views/partials/content/additional/header \
+                     voltmail/src/resources/views/admin/contact \
+                     voltmail/src/resources/views/user/contact
+            rsync -a voltmail/xsender-installer-v5.0.0/src/resources/views/frontend/ voltmail/src/resources/views/frontend/
+            rsync -a voltmail/xsender-installer-v5.0.0/src/resources/views/partials/content/additional/header/ voltmail/src/resources/views/partials/content/additional/header/
+            rsync -a voltmail/xsender-installer-v5.0.0/src/resources/views/admin/contact/ voltmail/src/resources/views/admin/contact/
+            rsync -a voltmail/xsender-installer-v5.0.0/src/resources/views/user/contact/ voltmail/src/resources/views/user/contact/
+        else
+            cp -af voltmail/xsender-installer-v5.0.0/src/resources/views/frontend/. voltmail/src/resources/views/frontend/
+            cp -af voltmail/xsender-installer-v5.0.0/src/resources/views/partials/content/additional/header/. voltmail/src/resources/views/partials/content/additional/header/
+            cp -af voltmail/xsender-installer-v5.0.0/src/resources/views/admin/contact/. voltmail/src/resources/views/admin/contact/
+            cp -af voltmail/xsender-installer-v5.0.0/src/resources/views/user/contact/. voltmail/src/resources/views/user/contact/
+        fi
+
+        for src_file in \
+            "app/Http/Controllers/User/Contact/ContactController.php" \
+            "app/Services/System/Contact/ContactService.php" \
+            "routes/admin.php" \
+            "routes/user.php"
+        do
+            if [ -f "voltmail/xsender-installer-v5.0.0/src/${src_file}" ]; then
+                cp -f "voltmail/xsender-installer-v5.0.0/src/${src_file}" "voltmail/src/${src_file}"
+            fi
+        done
+    fi
+
     if id "neuravolt_cl_usr" >/dev/null 2>&1; then
-        su -s /bin/bash neuravolt_cl_usr -c "cd $(pwd)/voltmail/src && php artisan config:clear && php artisan cache:clear && php artisan view:clear" || true
-        chown -R neuravolt_cl_usr:neuravolt_cl_usr voltmail/src/storage voltmail/src/bootstrap/cache || true
+        chown -R neuravolt_cl_usr:neuravolt_cl_usr \
+            voltmail/assets \
+            voltmail/src/resources/views \
+            voltmail/src/app \
+            voltmail/src/routes \
+            voltmail/src/storage \
+            voltmail/src/bootstrap/cache || true
+        for root_file in robots.txt sitemap.xml; do
+            [ -f "voltmail/${root_file}" ] && chown neuravolt_cl_usr:neuravolt_cl_usr "voltmail/${root_file}" || true
+        done
         chmod -R 775 voltmail/src/storage voltmail/src/bootstrap/cache || true
+        su -s /bin/bash neuravolt_cl_usr -c "cd $(pwd)/voltmail/src && php artisan config:clear && php artisan cache:clear && php artisan view:clear" || true
     else
         (cd voltmail/src && php artisan config:clear && php artisan cache:clear && php artisan view:clear) || true
     fi

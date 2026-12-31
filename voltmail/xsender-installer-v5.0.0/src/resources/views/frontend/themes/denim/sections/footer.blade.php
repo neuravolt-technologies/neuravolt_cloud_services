@@ -37,7 +37,7 @@
                       <a href="{{ route("blog") }}">{{ translate("Blogs") }}</a>
                     </li>
                     <li>
-                      <a href="{{ route("service") }}">{{ translate("About Us") }}</a>
+                      <a href="{{ route("service") }}">{{ translate("Solutions") }}</a>
                     </li>
                     <li>
                       <a href="{{ route("pricing") }}">{{ translate("Pricing Plans") }}</a>
